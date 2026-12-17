@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎄</text></svg>">
+  <title>MERRY CHRISTMAS 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="scene-canvas" aria-label="Cây thông Noel 3D"></canvas>
+
+  <header class="hud-top">
+    <div class="title-block">
+      <h1 id="page-title">MERRY CHRISTMAS</h1>
+      <p class="subtitle-line" id="page-subtitle">TO HIỀN · MERRY CHRISTMAS 2026</p>
+    </div>
+    <button type="button" class="icon-btn is-muted" id="audio-btn" aria-label="Chưa gắn nhạc nền" title="Chưa gắn file MP3 (chỉnh config.json)">
+      <svg id="audio-icon-off" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+      <svg id="audio-icon-on" class="is-hidden" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+    </button>
+  </header>
+
+  <div class="hud-bottom">
+    <p class="hint-line" id="hint-text">Chạm ngôi sao hoặc bấm nút bên dưới để thắp sáng cây thông</p>
+    <div class="pill-bar" id="controls-bar">
+      <button type="button" class="btn-primary" id="light-btn">Thắp sáng cây thông</button>
+
+      <div class="memory-pills is-hidden" id="memory-pills" aria-label="Danh sách 3 kỷ niệm">
+        <button type="button" class="memory-pill" data-memory-idx="0" aria-label="Mở kỷ niệm 1">1</button>
+        <button type="button" class="memory-pill" data-memory-idx="1" aria-label="Mở kỷ niệm 2">2</button>
+        <button type="button" class="memory-pill" data-memory-idx="2" aria-label="Mở kỷ niệm 3">3</button>
+      </div>
+
+      <button type="button" class="btn-primary is-subtle is-hidden" id="letter-btn">Mở thư Giáng Sinh</button>
+
+      <button type="button" class="btn-ghost is-hidden" id="replay-btn" aria-label="Thắp sáng lại từ đầu" title="Thắp sáng lại">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <polyline points="1 4 1 10 7 10"></polyline>
+          <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Polaroid Memory Modal -->
+  <dialog class="gift-dialog" id="memory-dialog" aria-labelledby="memory-title">
+    <div class="modal-shell">
+      <button type="button" class="modal-close" id="memory-close" aria-label="Đóng khung kỷ niệm">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <div class="polaroid-frame">
+        <div class="polaroid-media" id="memory-media"></div>
+        <div class="polaroid-caption-row">
+          <h2 class="polaroid-title" id="memory-title"></h2>
+          <span class="polaroid-date" id="memory-date"></span>
+        </div>
+      </div>
+      <p class="polaroid-desc" id="memory-desc"></p>
+      <div class="modal-nav">
+        <button type="button" class="nav-btn" id="memory-prev">Trước</button>
+        <span class="nav-counter" id="memory-counter">1 / 3</span>
+        <button type="button" class="nav-btn" id="memory-next">Tiếp</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Christmas Letter Modal -->
+  <dialog class="gift-dialog" id="letter-dialog" aria-labelledby="letter-title">
+    <div class="modal-shell letter-shell">
+      <button type="button" class="modal-close" id="letter-close" aria-label="Đóng lá thư">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <h2 class="letter-heading" id="letter-title"></h2>
+      <div class="letter-body" id="letter-body"></div>
+      <p class="letter-sign" id="letter-sign"></p>
+    </div>
+  </dialog>
+
+  <audio id="bg-music" loop preload="auto"></audio>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

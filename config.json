@@ -1,0 +1,47 @@
+{
+  "title": "MERRY CHRISTMAS",
+  "recipient": "HIỀN",
+  "year": "2026",
+  "audioSrc": "",
+  "memories": [
+    {
+      "id": 1,
+      "title": "Kỷ niệm 1 — Mùa đông bên nhau",
+      "date": "2026",
+      "caption": "Chỗ này sẽ đặt tấm ảnh kỷ niệm thứ nhất của hai đứa kèm một đoạn ghi chú ngắn gọn, ấm áp.",
+      "imageSrc": "",
+      "ornamentColor": "#d93848",
+      "treeHeightRatio": 0.72,
+      "treeAngleRad": 0.35
+    },
+    {
+      "id": 2,
+      "title": "Kỷ niệm 2 — Chuyến đi đáng nhớ",
+      "date": "2026",
+      "caption": "Chỗ này dành cho tấm ảnh thứ hai — một khoảnh khắc vui vẻ hoặc ngố tàu nhất năm nay.",
+      "imageSrc": "",
+      "ornamentColor": "#ffd27d",
+      "treeHeightRatio": 0.48,
+      "treeAngleRad": 2.45
+    },
+    {
+      "id": 3,
+      "title": "Kỷ niệm 3 — Điều nhỏ xíu bình yên",
+      "date": "2026",
+      "caption": "Chỗ này dành cho tấm ảnh thứ ba trước khi bước sang đêm Giáng Sinh thật trọn vẹn.",
+      "imageSrc": "",
+      "ornamentColor": "#3ad195",
+      "treeHeightRatio": 0.25,
+      "treeAngleRad": 4.55
+    }
+  ],
+  "letter": {
+    "title": "Giáng Sinh An Lành, Cún Iu!",
+    "paragraphs": [
+      "Cảm ơn \"nàng thơ Logistics\" đã đồng hành cùng chàng trai IT thêm một mùa Giáng Sinh nữa.",
+      "Năm nay không cuộn trang dọc nữa mà gói gọn cả bầu trời tuyết, ánh đèn và 3 kỷ niệm nhỏ của tụi mình lên cây thông này.",
+      "Chúc em một mùa Giáng Sinh thật ấm áp, luôn khỏe mạnh, cười thật nhiều và tiếp tục nắm tay anh đi qua nhiều mùa Noel nữa nhé!"
+    ],
+    "signature": "Mạnh"
+  }
+}
