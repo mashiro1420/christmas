@@ -1,3 +1,12 @@
+function safeAssetUri(path) {
+  if (!path) return '';
+  try {
+    return encodeURI(decodeURI(path));
+  } catch {
+    return encodeURI(path);
+  }
+}
+
 function createPlaceholderSvg(idx, total) {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   svg.setAttribute('viewBox', '0 0 400 300');
@@ -68,7 +77,7 @@ export function initUI({ config, state, onRequestLightUp, onRequestReplay }) {
   const letterDialog = document.getElementById('letter-dialog');
 
   if (config.audioSrc) {
-    bgMusicEl.src = config.audioSrc;
+    bgMusicEl.src = safeAssetUri(config.audioSrc);
     audioBtn.setAttribute('title', 'Bật/Tắt nhạc');
     audioBtn.setAttribute('aria-label', 'Bật nhạc Giáng Sinh');
   }
@@ -155,7 +164,7 @@ export function initUI({ config, state, onRequestLightUp, onRequestReplay }) {
     mediaBox.innerHTML = '';
     if (mem.imageSrc) {
       const img = document.createElement('img');
-      img.src = mem.imageSrc;
+      img.src = safeAssetUri(mem.imageSrc);
       img.alt = mem.title;
       mediaBox.appendChild(img);
     } else {
