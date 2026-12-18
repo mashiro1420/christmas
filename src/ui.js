@@ -83,6 +83,34 @@ export function initUI({ config, state, onRequestLightUp, onRequestReplay }) {
   }
 
   let hintResetTimer = null;
+  let unlockAttached = false;
+
+  function syncAudioButton(playing) {
+    audioBtn.classList.toggle('is-muted', !playing);
+    audioBtn.setAttribute('aria-label', playing ? 'Tắt nhạc Giáng Sinh' : 'Bật nhạc Giáng Sinh');
+    iconOff.classList.toggle('is-hidden', playing);
+    iconOn.classList.toggle('is-hidden', !playing);
+  }
+
+  function clearUnlockListeners() {
+    if (!unlockAttached) return;
+    unlockAttached = false;
+    window.removeEventListener('pointerdown', unlockOnGesture, { capture: true });
+    window.removeEventListener('keydown', unlockOnGesture, { capture: true });
+  }
+
+  function unlockOnGesture(e) {
+    if (e.target instanceof Node && audioBtn.contains(e.target)) return;
+    clearUnlockListeners();
+    setAudioPlaying(true);
+  }
+
+  function attachUnlockListeners() {
+    if (unlockAttached) return;
+    unlockAttached = true;
+    window.addEventListener('pointerdown', unlockOnGesture, { capture: true });
+    window.addEventListener('keydown', unlockOnGesture, { capture: true });
+  }
 
   function syncHud() {
     const total = config.memories.length;
@@ -136,22 +164,28 @@ export function initUI({ config, state, onRequestLightUp, onRequestReplay }) {
   function setAudioPlaying(shouldPlay) {
     if (!config.audioSrc) {
       state.audioPlaying = false;
+      syncAudioButton(false);
       return;
     }
-    state.audioPlaying = shouldPlay;
-    if (shouldPlay) {
-      audioBtn.classList.remove('is-muted');
-      audioBtn.setAttribute('aria-label', 'Tắt nhạc Giáng Sinh');
-      iconOff.classList.add('is-hidden');
-      iconOn.classList.remove('is-hidden');
-      bgMusicEl.play().catch(() => {});
-    } else {
-      audioBtn.classList.add('is-muted');
-      audioBtn.setAttribute('aria-label', 'Bật nhạc Giáng Sinh');
-      iconOff.classList.remove('is-hidden');
-      iconOn.classList.add('is-hidden');
+    if (!shouldPlay) {
+      clearUnlockListeners();
+      state.audioPlaying = false;
+      syncAudioButton(false);
       bgMusicEl.pause();
+      return;
     }
+
+    Promise.resolve(bgMusicEl.play())
+      .then(() => {
+        clearUnlockListeners();
+        state.audioPlaying = true;
+        syncAudioButton(true);
+      })
+      .catch(() => {
+        state.audioPlaying = false;
+        syncAudioButton(false);
+        attachUnlockListeners();
+      });
   }
 
   function renderMemoryModal(idx) {
@@ -205,6 +239,7 @@ export function initUI({ config, state, onRequestLightUp, onRequestReplay }) {
       showTemporaryHint('Chưa gắn file nhạc MP3 (sẽ thêm sau trong config.json)');
       return;
     }
+    clearUnlockListeners();
     setAudioPlaying(!state.audioPlaying);
   });
 
@@ -237,6 +272,9 @@ export function initUI({ config, state, onRequestLightUp, onRequestReplay }) {
   });
 
   syncHud();
+  if (config.audioSrc) {
+    setAudioPlaying(true);
+  }
   return {
     syncHud,
     openMemoryModal,
